@@ -1,0 +1,162 @@
+هذا الكود بدون المقدمة والكلام الزائد، جاهز للنسخ:
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moon World | عالم القمر</title>
+<style>
+:root {
+--bg-black:#05070e;
+--bg-navy:#0b132b;
+--silver:#e5e9f2;
+--muted:#a8b3c7;
+--line:rgba(229,233,242,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+min-height:100vh;
+font-family:Arial,Tahoma,sans-serif;
+color:var(--silver);
+background:linear-gradient(180deg,#05070e,#0b132b,#05070e);
+display:flex;flex-direction:column;align-items:center;
+padding:24px 16px;
+}
+.app-shell{width:100%;max-width:440px;flex:1}
+.screen{
+display:none;background:rgba(14,23,51,.9);
+border:1px solid var(--line);border-radius:24px;
+padding:28px 22px;
+}
+.screen.active{display:block}
+.header-tag{display:inline-block;font-size:12px;color:var(--muted);margin-bottom:14px}
+h1{font-size:27px;color:white;margin-bottom:10px}
+.subtitle{font-size:14px;color:var(--muted);margin-bottom:22px;line-height:1.7}
+.hero-moon,.detail-art{display:flex;justify-content:center;align-items:center;margin:15px auto 25px}
+button{
+width:100%;border:1px solid var(--line);border-radius:14px;
+padding:14px;font-size:15px;font-weight:bold;cursor:pointer;
+font-family:inherit;margin-bottom:10px;
+}
+.btn-primary{background:linear-gradient(135deg,#dce4f5,#9fb2d8);color:#070b17}
+.btn-secondary{background:#152246;color:var(--silver)}
+.phases-list{display:grid;gap:10px;margin-bottom:18px}
+.phase-item{
+display:flex;align-items:center;justify-content:space-between;
+text-align:right;background:#0b132b;color:var(--silver);
+padding:12px;border-radius:14px;
+}
+.phase-title-wrap{display:flex;align-items:center;gap:12px}
+.phase-name{font-size:15px;color:white;font-weight:bold}
+.phase-hint{font-size:12px;color:var(--muted)}
+.phase-arrow{color:var(--muted)}
+.detail-title{text-align:center;font-size:23px;margin-bottom:12px;color:white}
+.detail-desc,.info-box{
+background:rgba(5,7,14,.6);border:1px solid var(--line);
+border-radius:16px;padding:16px;margin-bottom:18px;
+font-size:14px;line-height:1.8;text-align:center;
+}
+.footer-credit{text-align:center;font-size:13px;color:var(--muted);margin-top:20px}
+</style>
+</head>
+<body>
+<main class="app-shell">
+<section id="screen-home" class="screen active">
+<span class="header-tag">الرئيسية</span>
+<h1>Moon World | عالم القمر 🌙</h1>
+<p class="subtitle">استكشف مراحل القمر وأنواعه في رحلة ليلية هادئة.</p>
+<div class="hero-moon">
+<svg viewBox="0 0 160 160" width="160" height="160">
+<defs><radialGradient id="moonGrad">
+<stop offset="0%" stop-color="#fff"/>
+<stop offset="55%" stop-color="#d8e1f2"/>
+<stop offset="100%" stop-color="#7c8db0"/>
+</radialGradient></defs>
+<circle cx="80" cy="80" r="56" fill="url(#moonGrad)"/>
+<circle cx="58" cy="60" r="10" fill="#a8b3c7"/>
+<circle cx="102" cy="52" r="6" fill="#a8b3c7"/>
+<circle cx="96" cy="98" r="13" fill="#a8b3c7"/>
+</svg>
+</div>
+<button class="btn-primary" onclick="openScreen('screen-phases')">مراحل وأنواع القمر</button>
+<button class="btn-secondary" onclick="openScreen('screen-info')">معلومات</button>
+</section>
+<section id="screen-phases" class="screen">
+<span class="header-tag">المراحل والأنواع</span>
+<h1>أنواع ومراحل القمر</h1>
+<p class="subtitle">اختر مرحلة لعرض صورتها ومعلومات عنها.</p>
+<div id="phases-list" class="phases-list"></div>
+<button class="btn-secondary" onclick="openScreen('screen-home')">العودة إلى الرئيسية</button>
+</section>
+<section id="screen-info" class="screen">
+<span class="header-tag">معلومات</span>
+<h1>عن التطبيق</h1>
+<div class="info-box">
+تطبيق تعريفي بسيط يقدّم نظرة سريعة على أبرز مراحل القمر وأنواعه بواجهة ليلية هادئة.
+</div>
+<button class="btn-primary" onclick="openScreen('screen-phases')">استعراض المراحل</button>
+<button class="btn-secondary" onclick="openScreen('screen-home')">العودة إلى الرئيسية</button>
+</section>
+<section id="screen-detail" class="screen">
+<span class="header-tag">التفاصيل</span>
+<div id="detail-art" class="detail-art"></div>
+<h2 id="detail-title" class="detail-title"></h2>
+<p id="detail-desc" class="detail-desc"></p>
+<button class="btn-primary" onclick="openScreen('screen-phases')">العودة إلى القائمة</button>
+<button class="btn-secondary" onclick="openScreen('screen-home')">العودة إلى الرئيسية</button>
+</section>
+</main>
+<footer class="footer-credit">ليان عبيد الشمري 3/3</footer>
+<script>
+const moonPhases=[
+{id:"new",name:"المحاق",hint:"بداية الدورة القمرية",desc:"يكون القمر واقعًا بين الأرض والشمس فلا يُرى وجهه المضيء من الأرض.",fill:0,tint:"#cbd5e1"},
+{id:"crescent",name:"الهلال",hint:"قوس فضي رفيع",desc:"يظهر شريط مضيء رفيع على حافة القمر بعد غروب الشمس.",fill:25,tint:"#e2e8f0"},
+{id:"quarter",name:"التربيع الأول",hint:"نصف القمر مضاء",desc:"تظهر نصف مساحة القمر مضاءة بوضوح.",fill:50,tint:"#e5e9f2"},
+{id:"full",name:"البدر",hint:"اكتمال القمر",desc:"يكتمل وجه القمر المواجه للأرض ويبدو قرصًا مضيئًا.",fill:100,tint:"#f8fafc"},
+{id:"blood",name:"القمر الدموي",hint:"خسوف كلي للقمر",desc:"يكتسب القمر لونًا نحاسيًا مائلًا للحمرة أثناء الخسوف الكلي.",fill:100,tint:"#e07a5f"},
+{id:"blue",name:"القمر الأزرق",hint:"بدر ثانٍ في الشهر",desc:"تسمية تطلق على البدر الثاني الذي يظهر خلال الشهر الميلادي نفسه، ولا يعني بالضرورة تغير لونه.",fill:100,tint:"#93c5fd"}
+];
+function renderPhaseSvg(phase,size){
+let shape="";
+if(phase.fill===0){
+shape='<circle cx="50" cy="50" r="42" fill="#111936" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>';
+}else if(phase.fill===25){
+shape=`<circle cx="50" cy="50" r="42" fill="#111936" stroke="#94a3b8"/><path d="M50 8 A42 42 0 0 1 50 92 A28 42 0 0 0 50 8 Z" fill="${phase.tint}"/>`;
+}else if(phase.fill===50){
+shape=`<circle cx="50" cy="50" r="42" fill="#111936" stroke="#94a3b8"/><path d="M50 8 A42 42 0 0 1 50 92 Z" fill="${phase.tint}"/>`;
+}else{
+shape=`<circle cx="50" cy="50" r="42" fill="${phase.tint}"/><circle cx="34" cy="36" r="8" fill="#a8b3c7"/><circle cx="66" cy="32" r="5" fill="#a8b3c7"/><circle cx="62" cy="64" r="10" fill="#a8b3c7"/>`;
+}
+return `<svg viewBox="0 0 100 100" width="${size}" height="${size}">${shape}</svg>`;
+}
+function openScreen(screenId){
+document.querySelectorAll(".screen").forEach(el=>el.classList.remove("active"));
+document.getElementById(screenId).classList.add("active");
+}
+function openPhaseDetail(index){
+const phase=moonPhases[index];
+document.getElementById("detail-art").innerHTML=renderPhaseSvg(phase,140);
+document.getElementById("detail-title").textContent=phase.name;
+document.getElementById("detail-desc").textContent=phase.desc;
+openScreen("screen-detail");
+}
+function initPhasesList(){
+const container=document.getElementById("phases-list");
+container.innerHTML=moonPhases.map((phase,idx)=>`
+<button class="phase-item" onclick="openPhaseDetail(${idx})">
+<span class="phase-title-wrap">
+${renderPhaseSvg(phase,36)}
+<span>
+<span class="phase-name">${phase.name}</span><br>
+<span class="phase-hint">${phase.hint}</span>
+</span>
+</span>
+<span class="phase-arrow">←</span>
+</button>
+`).join("");
+}
+initPhasesList();
+</script>
+</body>
+</html>
